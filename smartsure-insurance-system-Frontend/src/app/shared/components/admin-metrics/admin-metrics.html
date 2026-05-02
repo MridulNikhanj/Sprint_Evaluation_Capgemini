@@ -1,0 +1,43 @@
+@if (report) {
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-10">
+    <div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-white">
+      <div class="flex justify-between items-start mb-4">
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+          <span class="material-symbols-outlined" data-icon="description">description</span>
+        </div>
+      </div>
+      <p class="font-label-bold text-label-bold text-outline uppercase mb-1">Total Claims</p>
+      <h4 class="font-headline-lg text-headline-lg">{{ report.totalClaims }}</h4>
+    </div>
+    
+    <div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-white">
+      <div class="flex justify-between items-start mb-4">
+        <div class="p-2 bg-orange-50 text-orange-600 rounded-lg">
+          <span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+        </div>
+      </div>
+      <p class="font-label-bold text-label-bold text-outline uppercase mb-1">Under Review</p>
+      <h4 class="font-headline-lg text-headline-lg">{{ (report.underReviewClaims || 0) + (report.submittedClaims || 0) }}</h4>
+    </div>
+    
+    <div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-white">
+      <div class="flex justify-between items-start mb-4">
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+          <span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+        </div>
+      </div>
+      <p class="font-label-bold text-label-bold text-outline uppercase mb-1">Active Policies</p>
+      <h4 class="font-headline-lg text-headline-lg">{{ report.activePolicies }}</h4>
+    </div>
+    
+    <div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-white">
+      <div class="flex justify-between items-start mb-4">
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+          <span class="material-symbols-outlined" data-icon="group">group</span>
+        </div>
+      </div>
+      <p class="font-label-bold text-label-bold text-outline uppercase mb-1">Registered Users</p>
+      <h4 class="font-headline-lg text-headline-lg">{{ report.registeredUsers }}</h4>
+    </div>
+  </div>
+}

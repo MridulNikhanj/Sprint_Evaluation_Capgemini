@@ -1,0 +1,95 @@
+<div class="flex flex-col gap-lg">
+  <!-- Page Header Section -->
+  <section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+    <div>
+      <h1 class="font-headline-lg text-headline-lg text-primary mb-xs">My Policies</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant">Manage and review your active and expired coverage plans.</p>
+    </div>
+    <button routerLink="/customer/policies/browse" class="bg-secondary-container text-on-secondary-container font-label-bold text-label-bold px-md py-sm rounded-lg hover:opacity-90 transition-opacity">
+      Add New Policy
+    </button>
+  </section>
+
+  <!-- Summary Bento Grid (Reusing SummaryStats Component) -->
+  <app-summary-stats 
+    [totalActive]="totalActive" 
+    [totalClaims]="totalClaims" 
+    [settledClaims]="settledClaims">
+  </app-summary-stats>
+
+  <!-- Main Policies Data Table Container (Card Style) -->
+  <section class="bg-surface-container-lowest rounded-xl shadow-ambient-level-1 overflow-hidden flex flex-col border border-surface-variant">
+    <!-- Card Header -->
+    <div class="p-md border-b border-surface-container-low flex items-center justify-between bg-surface-container-lowest">
+      <h2 class="font-headline-md text-headline-md text-primary">Policy Roster</h2>
+    </div>
+
+    <!-- Data Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[800px]">
+        <thead>
+          <tr class="bg-tertiary text-on-tertiary">
+            <th class="p-md font-label-bold text-label-bold uppercase tracking-wider">Policy Number</th>
+            <th class="p-md font-label-bold text-label-bold uppercase tracking-wider">Type</th>
+            <th class="p-md font-label-bold text-label-bold uppercase tracking-wider">Status</th>
+            <th class="p-md font-label-bold text-label-bold uppercase tracking-wider">Renewal Date</th>
+            <th class="p-md font-label-bold text-label-bold uppercase tracking-wider text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="font-body-lg text-body-lg text-on-surface">
+          <!-- Empty State -->
+          <tr *ngIf="policies.length === 0">
+            <td colspan="5" class="p-12 text-center text-on-surface-variant">
+              You don't have any policies yet.
+            </td>
+          </tr>
+
+          <!-- Dynamic Policy Rows -->
+          <tr *ngFor="let policy of policies; let even = even" 
+              class="transition-colors border-b"
+              [ngClass]="even ? 'bg-surface-container-lowest hover:bg-surface border-surface-container-low' : 'bg-surface-container-low hover:bg-surface-container-high border-surface-container-high'">
+            
+            <td class="p-md font-label-bold text-label-bold"
+                [ngClass]="policy.isActive ? 'text-primary' : 'text-on-surface-variant'">
+              {{ policy.policyId }}
+            </td>
+            
+            <td class="p-md">
+              <div class="flex items-center gap-sm" [ngClass]="{'text-on-surface-variant': !policy.isActive}">
+                <div class="w-8 h-8 rounded flex items-center justify-center"
+                     [ngClass]="even ? 'bg-surface-container-high' : 'bg-surface-container-highest'">
+                  <span class="material-symbols-outlined text-body-lg"
+                        [ngClass]="policy.isActive ? 'text-primary' : 'text-on-surface-variant'">
+                    {{ policy.icon }}
+                  </span>
+                </div>
+                {{ policy.policyTypeName }}
+              </div>
+            </td>
+
+            <td class="p-md">
+              <span class="inline-flex items-center px-sm py-xs rounded-full font-label-bold text-label-bold gap-xs"
+                    [ngClass]="policy.isActive ? 'bg-primary-fixed text-primary' : 'bg-error-container text-on-error-container'">
+                <span class="w-2 h-2 rounded-full"
+                      [ngClass]="policy.isActive ? 'bg-primary' : 'bg-error'"></span>
+                {{ policy.status }}
+              </span>
+            </td>
+
+            <td class="p-md text-on-surface-variant">{{ policy.endDate }}</td>
+
+            <td class="p-md text-right">
+              <button *ngIf="policy.isActive" [routerLink]="['/customer/policies', policy.policyId]" class="bg-primary-container text-on-primary font-label-bold text-label-bold px-md py-sm rounded hover:opacity-90 transition-opacity">
+                View Details
+              </button>
+              <button *ngIf="!policy.isActive" [routerLink]="['/customer/policies', policy.policyId]" class="border border-primary text-primary font-label-bold text-label-bold px-md py-sm rounded hover:bg-primary-fixed transition-colors">
+                View Details
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

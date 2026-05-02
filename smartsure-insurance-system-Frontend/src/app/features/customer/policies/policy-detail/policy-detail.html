@@ -1,0 +1,72 @@
+<div *ngIf="loading" class="flex justify-center items-center py-20">
+  <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+</div>
+
+<div *ngIf="!loading && policy" class="max-w-5xl mx-auto w-full">
+  <!-- Policy Hero Header -->
+  <div class="bg-surface-container-lowest rounded-xl p-md shadow-ambient-level-1 mb-gutter flex flex-col sm:flex-row justify-between items-start sm:items-center border border-surface-variant gap-4">
+    <div>
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-xs">{{ policy.policyTypeName }}</h2>
+      <div class="flex items-center flex-wrap gap-3">
+        <span class="text-on-surface-variant font-body-sm text-body-sm tracking-wide uppercase">POLICY {{ policy.policyId }}</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-outline-variant hidden sm:block"></span>
+        <span class="px-3 py-1 rounded-full text-[10px] font-label-bold uppercase tracking-wider"
+              [ngClass]="policy.status === 'Active' || policy.status === 'ACTIVE' ? 'bg-primary-fixed text-primary' : 'bg-error-container text-on-error-container'">
+          {{ policy.status }}
+        </span>
+      </div>
+    </div>
+    <!-- Policy Icon (Optional enhancement to match the list views) -->
+    <div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0 self-end sm:self-center">
+      <span class="material-symbols-outlined text-[32px]">{{ policy.icon || 'shield' }}</span>
+    </div>
+  </div>
+
+  <!-- Simple Bento Grid for Stats -->
+  <div class="grid grid-cols-1 gap-gutter mb-lg md:grid-cols-2">
+    <div class="bg-surface-container-lowest p-md rounded-xl shadow-ambient-level-1 border-l-4 border-primary">
+      <p class="text-on-surface-variant font-label-bold text-label-bold mb-2 uppercase tracking-wider">Current Premium</p>
+      <p class="font-headline-md text-headline-md text-on-surface">₹{{ policy.premium | number }}<span class="text-body-sm font-normal text-outline">{{ policy.paymentFrequency || '/yr' }}</span></p>
+    </div>
+    <div class="bg-surface-container-lowest p-md rounded-xl shadow-ambient-level-1">
+      <p class="text-on-surface-variant font-label-bold text-label-bold mb-2 uppercase tracking-wider">Next Payment</p>
+      <p class="font-headline-md text-headline-md text-on-surface">{{ policy.nextPayment }}</p>
+    </div>
+  </div>
+
+  <!-- Included Benefits Section -->
+  <div class="bg-surface-container-lowest rounded-xl shadow-ambient-level-1 overflow-hidden border border-surface-variant">
+    <div class="px-md py-4 border-b border-surface-container-low bg-surface-container-lowest flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">verified</span>
+      <h3 class="font-headline-md text-[20px] text-primary">Included Benefits</h3>
+    </div>
+    <div class="p-md">
+      <div class="grid grid-cols-1 gap-4">
+        
+        <!-- Dynamic Benefit Items -->
+        <div *ngFor="let benefit of policy.benefits" class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg group hover:bg-primary-fixed transition-colors border border-transparent hover:border-primary-fixed-dim">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+              <span class="material-symbols-outlined">{{ benefit.icon }}</span>
+            </div>
+            <div>
+              <h4 class="font-body-lg text-on-surface font-semibold">{{ benefit.name }}</h4>
+              <p class="text-body-sm text-on-surface-variant">{{ benefit.desc }}</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-green-600 hidden sm:block" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<div *ngIf="!loading && !policy" class="flex flex-col items-center justify-center py-20 text-on-surface-variant">
+  <span class="material-symbols-outlined text-[48px] mb-4">error_outline</span>
+  <h2 class="text-xl font-bold mb-2 text-on-surface">Policy Not Found</h2>
+  <p>The policy you are looking for does not exist or you don't have access to it.</p>
+  <button routerLink="/customer/policies/my" class="mt-6 px-6 py-2 bg-primary text-on-primary rounded font-medium">Back to My Policies</button>
+</div>

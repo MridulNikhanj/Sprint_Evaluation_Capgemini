@@ -1,0 +1,62 @@
+<div class="max-w-7xl mx-auto">
+  <!-- Page Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+    <div>
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-2">All Policies</h2>
+      <p class="text-body-sm font-body-sm text-on-surface-variant">Manage and monitor all insurance contracts across all categories.</p>
+    </div>
+  </div>
+
+  <!-- Data Table Container -->
+  <div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-tertiary-container text-white">
+            <th class="px-6 py-4 text-label-bold font-label-bold uppercase tracking-wider">Policy Number</th>
+            <th class="px-6 py-4 text-label-bold font-label-bold uppercase tracking-wider">Type</th>
+            <th class="px-6 py-4 text-label-bold font-label-bold uppercase tracking-wider">Coverage Amount</th>
+            <th class="px-6 py-4 text-label-bold font-label-bold uppercase tracking-wider">Start Date</th>
+            <th class="px-6 py-4 text-label-bold font-label-bold uppercase tracking-wider">Expiry Date</th>
+            <th class="px-6 py-4 text-label-bold font-label-bold uppercase tracking-wider">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @if (loading) {
+            <tr>
+              <td colspan="6" class="px-6 py-8 text-center text-outline">Loading policies...</td>
+            </tr>
+          } @else if (policies.length === 0) {
+            <tr>
+              <td colspan="6" class="px-6 py-8 text-center text-outline">No policies found.</td>
+            </tr>
+          } @else {
+            @for (policy of paginatedPolicies; track policy.policyId; let i = $index) {
+              <tr [class]="i % 2 === 1 ? 'bg-surface-container-low hover:bg-slate-50 transition-colors' : 'hover:bg-slate-50 transition-colors'">
+                <td class="px-6 py-4 font-bold text-primary text-sm">{{ formatPolicyNumber(policy.policyId) }}</td>
+                <td class="px-6 py-4 text-sm text-on-surface-variant font-medium">{{ policy.policyTypeName }}</td>
+                <td class="px-6 py-4 text-sm font-bold text-on-surface">{{ formatCurrency(policy.premium) }}</td>
+                <td class="px-6 py-4 text-sm text-on-surface-variant">{{ policy.startDate | date:'dd MMM yyyy' }}</td>
+                <td class="px-6 py-4 text-sm text-on-surface-variant">{{ policy.endDate | date:'dd MMM yyyy' }}</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold" [ngClass]="getStatusClass(policy.status)">
+                    <span class="w-1.5 h-1.5 rounded-full" [ngClass]="getStatusDotClass(policy.status)"></span>
+                    {{ policy.status }}
+                  </span>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    <!-- Pagination -->
+    <app-pagination 
+      [totalItems]="policies.length" 
+      [currentPage]="currentPage" 
+      [itemsPerPage]="itemsPerPage"
+      itemName="records"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  </div>
+</div>

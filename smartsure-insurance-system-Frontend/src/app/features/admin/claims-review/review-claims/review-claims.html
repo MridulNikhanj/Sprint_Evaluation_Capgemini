@@ -1,0 +1,133 @@
+<div class="max-w-7xl mx-auto space-y-md">
+  @if (report) {
+  <app-admin-metrics [report]="report"></app-admin-metrics>
+  }
+
+  <div
+    class="bg-white p-4 rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-slate-100 flex items-center gap-6 overflow-x-auto whitespace-nowrap">
+    <span class="text-sm font-medium text-slate-500">Filter by status:</span>
+    <div class="flex items-center gap-2">
+      <button (click)="applyFilter('ALL')"
+        [class]="activeFilter === 'ALL' ? 'px-6 py-2 bg-primary text-white text-xs font-bold rounded-full uppercase tracking-wider shadow-sm' : 'px-6 py-2 bg-slate-100 border border-slate-200 text-slate-500 text-xs font-bold rounded-full uppercase tracking-wider hover:bg-slate-200 transition-colors'">
+        All ({{ getStatusCount('ALL') }})
+      </button>
+      <button (click)="applyFilter('UNDER_REVIEW')"
+        [class]="activeFilter === 'UNDER_REVIEW' ? 'px-6 py-2 bg-primary text-white text-xs font-bold rounded-full uppercase tracking-wider shadow-sm' : 'px-6 py-2 bg-slate-100 border border-slate-200 text-slate-500 text-xs font-bold rounded-full uppercase tracking-wider hover:bg-slate-200 transition-colors'">
+        Under Review ({{ getStatusCount('UNDER_REVIEW') }})
+      </button>
+      <button (click)="applyFilter('APPROVED')"
+        [class]="activeFilter === 'APPROVED' ? 'px-6 py-2 bg-primary text-white text-xs font-bold rounded-full uppercase tracking-wider shadow-sm' : 'px-6 py-2 bg-slate-100 border border-slate-200 text-slate-500 text-xs font-bold rounded-full uppercase tracking-wider hover:bg-slate-200 transition-colors'">
+        Approved ({{ getStatusCount('APPROVED') }})
+      </button>
+      <button (click)="applyFilter('REJECTED')"
+        [class]="activeFilter === 'REJECTED' ? 'px-6 py-2 bg-primary text-white text-xs font-bold rounded-full uppercase tracking-wider shadow-sm' : 'px-6 py-2 bg-slate-100 border border-slate-200 text-slate-500 text-xs font-bold rounded-full uppercase tracking-wider hover:bg-slate-200 transition-colors'">
+        Rejected ({{ getStatusCount('REJECTED') }})
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-slate-100 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-tertiary-container text-white">
+            <th class="px-md py-4 font-label-bold uppercase text-[11px] tracking-wider">Claim ID</th>
+            <th class="px-md py-4 font-label-bold uppercase text-[11px] tracking-wider">Claimant Name</th>
+            <th class="px-md py-4 font-label-bold uppercase text-[11px] tracking-wider">Policy Type</th>
+            <th class="px-md py-4 font-label-bold uppercase text-[11px] tracking-wider">Date Filed</th>
+            <th class="px-md py-4 font-label-bold uppercase text-[11px] tracking-wider">Status</th>
+            <th class="px-md py-4 font-label-bold uppercase text-[11px] tracking-wider text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @if (loading) {
+          <tr>
+            <td colspan="6" class="px-md py-8 text-center text-outline">Loading claims...</td>
+          </tr>
+          } @else if (filteredClaims.length === 0) {
+          <tr>
+            <td colspan="6" class="px-md py-8 text-center text-outline">No claims found.</td>
+          </tr>
+          } @else {
+          @for (claim of paginatedClaims; track claim.claimId; let i = $index) {
+          <tr
+            [class]="i % 2 === 1 ? 'hover:bg-slate-50 transition-colors bg-surface-container-low/30' : 'hover:bg-slate-50 transition-colors'">
+            <td class="px-md py-4 font-bold text-blue-700">
+              <a [routerLink]="['/admin/claims', claim.claimId]" class="hover:underline cursor-pointer">
+                CLM-{{ claim.claimId }}
+              </a>
+            </td>
+            <td class="px-md py-4">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded-full bg-slate-100 overflow-hidden flex items-center justify-center text-xs font-bold text-slate-500">
+                  {{ getInitials(claim.userName || 'Unknown') }}
+                </div>
+                <span class="font-medium">{{ claim.userName || 'User #' + claim.userId }}</span>
+              </div>
+            </td>
+            <td class="px-md py-4">
+              <span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-xs font-bold">{{ claim.policyType ||
+                'POL-' + claim.policyId }}</span>
+            </td>
+            <td class="px-md py-4 text-outline text-sm">{{ claim.createdAt | date:'MMM dd, yyyy' }}</td>
+            <td class="px-md py-4">
+              @switch (claim.status) {
+              @case ('UNDER_REVIEW') {
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Under Review
+              </span>
+              }
+              @case ('SUBMITTED') {
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Under Review
+              </span>
+              }
+              @case ('APPROVED') {
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
+                Approved
+              </span>
+              }
+              @case ('REJECTED') {
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                Rejected
+              </span>
+              }
+              @default {
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                {{ claim.status }}
+              </span>
+              }
+              }
+            </td>
+            <td class="px-md py-4 text-right">
+              @if (claim.status === 'SUBMITTED' || claim.status === 'UNDER_REVIEW') {
+              <a [routerLink]="['/admin/claims', claim.claimId]"
+                class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90 transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">rate_review</span>
+                Review
+              </a>
+              } @else {
+              <span class="text-sm text-slate-400">—</span>
+              }
+            </td>
+          </tr>
+          }
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pagination [totalItems]="filteredClaims.length" [currentPage]="currentPage" [itemsPerPage]="itemsPerPage"
+      itemName="records" (pageChange)="onPageChange($event)">
+    </app-pagination>
+  </div>
+</div>

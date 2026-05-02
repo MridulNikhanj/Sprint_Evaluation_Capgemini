@@ -1,0 +1,176 @@
+<div class="max-w-container-max mx-auto">
+  <div class="mb-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Claims Review</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Detailed view of the pending policyholder claim.</p>
+    </div>
+    <a routerLink="/admin/claims"
+      class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-bold text-label-bold">
+      <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      Back to Claims
+    </a>
+  </div>
+
+  @if (loading) {
+  <div class="flex justify-center items-center h-64">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+  </div>
+  } @else if (error) {
+  <div class="bg-error-container text-on-error-container p-md rounded-xl">
+    {{ error }}
+  </div>
+  } @else if (claim) {
+  <div class="grid grid-cols-1 gap-gutter items-start">
+    <div
+      class="bg-surface-container-lowest rounded-xl shadow-level-1 flex flex-col min-h-[600px] overflow-hidden border border-surface-variant/30">
+      <div
+        class="p-md border-b border-surface-variant bg-surface-container-lowest flex justify-between items-center sticky top-0 z-10">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">{{ getClaimIdDisplay() }}</h2>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Policy {{ getPolicyNumber() }} • Submitted on
+            {{ claim.createdAt | date:'MMM d, y' }}</p>
+        </div>
+        <div
+          class="bg-surface-container text-on-surface font-label-bold text-label-bold px-3 py-1.5 rounded-full flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full" [ngClass]="{
+              'bg-secondary-container': claim.status === 'SUBMITTED' || claim.status === 'UNDER_REVIEW',
+              'bg-green-500': claim.status === 'APPROVED',
+              'bg-error': claim.status === 'REJECTED'
+            }"></div>
+          {{ claim.status === 'SUBMITTED' ? 'Under Review' : (claim.status | titlecase) }}
+        </div>
+      </div>
+
+      <div class="flex-1 p-md bg-surface-bright">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-lg">
+          <div
+            class="bg-surface-container-lowest rounded-xl p-md border border-surface-variant shadow-sm col-span-1 md:col-span-2">
+            <h3
+              class="font-label-bold text-label-bold text-outline uppercase mb-4 border-b border-surface-container-low pb-2">
+              Incident Summary</h3>
+            <div class="space-y-4">
+              <div class="flex flex-col gap-2">
+                <label class="font-label-bold text-body-sm text-on-surface-variant">Incident Description</label>
+                <div class="bg-surface-container-low rounded-lg p-3 border border-surface-variant/50">
+                  <p class="font-body-sm text-on-surface leading-relaxed">
+                    {{ claim.description || 'No description provided.' }}
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label-bold text-body-sm text-on-surface-variant">Reported Injuries</span>
+                  <span class="font-body-sm text-on-surface">{{ claim.injuries || 'None reported.' }}</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label-bold text-body-sm text-on-surface-variant">Property Damage</span>
+                  <span class="font-body-sm text-on-surface">{{ claim.propertyDamage || 'None reported.' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-surface-container-lowest rounded-xl p-md border border-surface-variant shadow-sm md:col-span-2">
+            <h3
+              class="font-label-bold text-label-bold text-outline uppercase mb-4 border-b border-surface-container-low pb-2">
+              Key Details</h3>
+            <ul class="space-y-3">
+              <li class="flex justify-between border-b border-surface-container-low pb-2 last:border-0">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Date of Incident</span>
+                <span class="font-body-sm text-body-sm text-on-surface font-medium">{{ (claim.incidentDate ||
+                  claim.createdAt) | date:'MMM d, y' }}</span>
+              </li>
+              <li class="flex justify-between border-b border-surface-container-low pb-2 last:border-0">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Location</span>
+                <span class="font-body-sm text-body-sm text-on-surface font-medium">{{ claim.location || 'Not specified'
+                  }}</span>
+              </li>
+              <li class="flex justify-between border-b border-surface-container-low pb-2 last:border-0">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Est. Claim Amount</span>
+                <span class="font-body-sm text-body-sm text-on-surface font-medium">₹{{ claim.estimatedAmount || 0 |
+                  number }}</span>
+              </li>
+              <li class="flex justify-between border-b border-surface-container-low pb-2 last:border-0">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Police Report Filed</span>
+                <span class="font-body-sm text-body-sm text-on-surface font-medium">{{ claim.policeReportNumber ? 'Yes
+                  (' + claim.policeReportNumber + ')' : 'No' }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="font-label-bold text-label-bold text-outline uppercase mb-4">Attached Evidence ({{
+          claim.documents?.length || 0 }})</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+          @for (img of getImages(); track img.id) {
+          <a [href]="getDocumentUrl(img)" target="_blank"
+            class="group relative rounded-lg overflow-hidden border border-surface-variant aspect-[4/3] block">
+            <img [src]="getDocumentUrl(img)" [alt]="img.fileName" class="w-full h-full object-cover">
+            <div
+              class="absolute inset-0 bg-inverse-surface/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <span
+                class="bg-surface-container-lowest text-on-surface p-2 rounded-full material-symbols-outlined">zoom_in</span>
+            </div>
+          </a>
+          }
+          @for (doc of getDocs(); track doc.id) {
+          <a [href]="getDocumentUrl(doc)" target="_blank"
+            class="group relative rounded-lg overflow-hidden border border-surface-variant aspect-[4/3] bg-surface-container flex flex-col items-center justify-center text-outline hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-3xl mb-2">description</span>
+            <span class="font-body-sm text-body-sm truncate max-w-[80%]">{{ doc.fileName }}</span>
+            <span
+              class="font-label-bold text-[10px] mt-1 uppercase opacity-0 group-hover:opacity-100 transition-opacity">View
+              Document</span>
+          </a>
+          }
+          @if (!claim.documents || claim.documents.length === 0) {
+          <div
+            class="col-span-full py-8 text-center bg-surface-container-low rounded-xl border border-dashed border-outline-variant text-on-surface-variant">
+            No evidence documents attached to this claim.
+          </div>
+          }
+        </div>
+      </div>
+
+      @if (claim.status === 'SUBMITTED' || claim.status === 'UNDER_REVIEW') {
+      <div class="p-md border-t border-surface-variant bg-surface-container-lowest flex justify-end gap-3">
+        <button (click)="rejectClaim()" [disabled]="processing"
+          class="px-8 py-2.5 rounded-lg border border-error text-error font-label-bold text-label-bold hover:bg-error-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+          Reject Claim
+        </button>
+        <button (click)="approveClaim()" [disabled]="processing"
+          class="px-10 py-2.5 rounded-lg bg-green-600 text-white font-label-bold text-label-bold hover:bg-green-700 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">check</span>
+          Approve Claim
+        </button>
+      </div>
+      } @else {
+      <div class="p-md border-t border-surface-variant bg-surface-container-lowest flex justify-center">
+        <span class="font-label-bold text-label-bold text-on-surface-variant">This claim has already been {{
+          claim.status | lowercase }}.</span>
+      </div>
+      }
+    </div>
+  </div>
+  }
+</div>
+
+@if (showToast) {
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+  <div class="bg-white rounded-2xl shadow-xl p-8 flex flex-col items-center gap-4 border"
+    [ngClass]="toastType === 'success' ? 'border-green-200' : 'border-red-200'" style="width: 400px; max-width: 90vw;">
+    <div class="w-16 h-16 rounded-full flex items-center justify-center"
+      [ngClass]="toastType === 'success' ? 'bg-green-100' : 'bg-red-100'">
+      <span class="material-symbols-outlined text-[40px]"
+        [ngClass]="toastType === 'success' ? 'text-green-600' : 'text-red-600'">
+        {{ toastType === 'success' ? 'check_circle' : 'cancel' }}
+      </span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-on-surface text-center">{{ toastMessage }}</h3>
+    <p class="font-body-sm text-body-sm text-on-surface-variant text-center">You will be redirected to the claims list
+      shortly.</p>
+  </div>
+</div>
+}

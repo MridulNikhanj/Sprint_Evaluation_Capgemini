@@ -1,0 +1,121 @@
+<div class="pb-xl">
+  <!-- Header -->
+  <header class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h1 class="font-headline-lg text-on-surface mb-2">Claims History</h1>
+      <p class="font-body-lg text-on-surface-variant">Review the status and details of your filed claims.</p>
+    </div>
+  </header>
+
+  <!-- Stats Bento -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-xl">
+    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-surface-container-high relative overflow-hidden group min-h-[160px] flex flex-col justify-between">
+      <div class="absolute -top-4 -right-4 w-24 h-24 bg-blue-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+      <div class="flex items-start justify-between relative z-10">
+        <span class="font-label-bold text-on-surface-variant uppercase tracking-wider">Claims</span>
+        <span class="material-symbols-outlined text-primary-container text-2xl">folder_open</span>
+      </div>
+      <div class="relative z-10 mt-4">
+        <span class="text-5xl font-bold text-blue-600 block">{{ totalClaims }}</span>
+      </div>
+    </div>
+    
+    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-surface-container-high relative overflow-hidden group min-h-[160px] flex flex-col justify-between">
+      <div class="absolute -top-4 -right-4 w-24 h-24 bg-orange-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+      <div class="flex items-start justify-between relative z-10">
+        <span class="font-label-bold text-on-surface-variant uppercase tracking-wider font-bold">UNDER REVIEW</span>
+        <span class="material-symbols-outlined text-secondary-container text-2xl">pending_actions</span>
+      </div>
+      <div class="relative z-10 mt-4">
+        <span class="text-5xl font-bold text-orange-600 block">{{ underReview }}</span>
+      </div>
+    </div>
+    
+    <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-surface-container-high relative overflow-hidden group min-h-[160px] flex flex-col justify-between">
+      <div class="absolute -top-4 -right-4 w-24 h-24 bg-emerald-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+      <div class="flex items-start justify-between relative z-10">
+        <span class="font-label-bold text-on-surface-variant uppercase tracking-wider">Settled Claims</span>
+        <span class="material-symbols-outlined text-tertiary-container text-2xl">payments</span>
+      </div>
+      <div class="relative z-10 mt-4">
+        <span class="text-5xl font-bold text-emerald-600 block">{{ settledClaims }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Claims Table Card -->
+  <section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-surface-container-high overflow-hidden">
+    
+    <!-- Filter -->
+    <div class="p-md border-b border-surface-container-low flex justify-between items-center bg-surface-container-low">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="font-body-sm mr-2 text-on-surface">Filter by status:</span>
+        <div class="flex flex-wrap gap-2">
+          <button (click)="setFilter('ALL')" [ngClass]="currentFilter === 'ALL' ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'" class="px-4 py-1.5 rounded-full border border-outline-variant transition-colors font-label-bold text-[12px] flex items-center gap-1">
+            ALL ({{ totalClaims }})
+          </button>
+          <button (click)="setFilter('SUBMITTED')" [ngClass]="currentFilter === 'SUBMITTED' ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'" class="px-4 py-1.5 rounded-full border border-outline-variant transition-colors font-label-bold text-[12px]">
+            SUBMITTED ({{ submitted }})
+          </button>
+          <button (click)="setFilter('UNDER_REVIEW')" [ngClass]="currentFilter === 'UNDER_REVIEW' ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'" class="px-4 py-1.5 rounded-full border border-outline-variant transition-colors font-label-bold text-[12px]">
+            UNDER_REVIEW ({{ underReview }})
+          </button>
+          <button (click)="setFilter('APPROVED_CLOSED')" [ngClass]="currentFilter === 'APPROVED_CLOSED' ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'" class="px-4 py-1.5 rounded-full border border-outline-variant transition-colors font-label-bold text-[12px]">
+            APPROVED/CLOSED ({{ settledClaims }})
+          </button>
+          <button (click)="setFilter('REJECTED')" [ngClass]="currentFilter === 'REJECTED' ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'" class="px-4 py-1.5 rounded-full border border-outline-variant transition-colors font-label-bold text-[12px]">
+            REJECTED ({{ rejected }})
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-tertiary text-on-tertiary font-label-bold">
+            <th class="p-4 pl-md font-label-bold uppercase tracking-wider">Claim ID</th>
+            <th class="p-4 font-label-bold uppercase tracking-wider">Type</th>
+            <th class="p-4 font-label-bold uppercase tracking-wider">Date Filed</th>
+            <th class="p-4 font-label-bold uppercase tracking-wider">Status</th>
+          </tr>
+        </thead>
+        <tbody class="font-body-sm text-on-surface">
+          
+          <tr *ngFor="let claim of paginatedClaims; let i = index" 
+              class="border-b border-surface-container-low transition-colors group cursor-pointer"
+              [ngClass]="{'bg-surface-container-low hover:bg-surface-container-low/80': i % 2 !== 0, 'hover:bg-surface-container-low/50': i % 2 === 0}">
+            <td class="p-4 pl-md font-semibold text-primary">{{ claim.id }}</td>
+            <td class="p-4">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]">{{ claim.icon }}</span>
+                </div>
+                <span>{{ claim.type }}</span>
+              </div>
+            </td>
+            <td class="p-4 text-on-surface-variant">{{ claim.date }}</td>
+            <td class="p-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-bold"
+                    [ngClass]="[claim.statusTheme.bg, claim.statusTheme.text]">
+                <span class="w-2 h-2 rounded-full" [ngClass]="claim.statusTheme.dot"></span>
+                {{ claim.status }}
+              </span>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <app-pagination 
+      [totalItems]="filteredClaims.length" 
+      [currentPage]="currentPage" 
+      [itemsPerPage]="itemsPerPage"
+      itemName="records"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+
+  </section>
+</div>

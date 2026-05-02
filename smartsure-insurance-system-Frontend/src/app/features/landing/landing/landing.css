@@ -1,0 +1,17 @@
+.card-top-highlight {
+    position: relative;
+}
+
+.card-top-highlight::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.highlight-blue::before { background-color: #3b82f6; }
+.highlight-orange::before { background-color: #f97316; }
+.highlight-green::before { background-color: #10b981; }

@@ -1,0 +1,131 @@
+  <div class="mb-lg">
+    <h2 class="font-headline-lg text-headline-lg text-on-background mb-sm">File a Claim</h2>
+    <p class="font-body-lg text-body-lg text-on-surface-variant">Please provide the details of your incident to start the claim process.</p>
+  </div>
+  
+  <!-- Form Container -->
+  <div class="bg-surface-container-lowest rounded-xl shadow-level-1 p-md md:p-lg border border-surface-variant max-w-3xl">
+    <form (ngSubmit)="onSubmit()">
+      <div class="mb-lg pb-md border-b border-surface-container-low">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-md">Which policy is this for?</h3>
+        <div>
+          <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="policy">Active Policy</label>
+          <select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary appearance-none" id="policy" name="policyId" [(ngModel)]="policyId">
+            <option [ngValue]="null">Select an active policy...</option>
+            @for (p of policies; track p.policyId) {
+              <option [ngValue]="p.policyId">{{ p.displayId }} - {{ p.policyTypeName }}</option>
+            }
+          </select>
+          @if (policies.length === 0) {
+            <p class="text-xs text-error mt-1">No active policies found. You need an active policy to file a claim.</p>
+          }
+        </div>
+      </div>
+
+      <div class="mb-lg pb-md border-b border-surface-container-low">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-md">Incident Details</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-md">
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="incidentType">Incident Type</label>
+            <select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary appearance-none" id="incidentType" name="incidentType" [(ngModel)]="incidentType">
+              <option value="">Select type...</option>
+              <option value="Collision">Collision</option>
+              <option value="Theft">Theft</option>
+              <option value="Weather Damage">Weather Damage</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="severity">Estimated Severity</label>
+            <select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary appearance-none" id="severity" name="severity" [(ngModel)]="severity">
+              <option value="">Select severity...</option>
+              <option value="Minor">Minor</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Severe">Severe</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="injuries">Reported Injuries</label>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="injuries" name="injuries" [(ngModel)]="injuries" placeholder="Describe any injuries" type="text"/>
+          </div>
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="propertyDamage">Property Damage</label>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="propertyDamage" name="propertyDamage" [(ngModel)]="propertyDamage" placeholder="Describe property damage" type="text"/>
+          </div>
+        </div>
+      </div>
+  
+      <div class="mb-lg pb-md border-b border-surface-container-low">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-md">When, Where & Amount</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-md">
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="date">Date of Incident</label>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="date" name="date" [(ngModel)]="date" type="date"/>
+          </div>
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="time">Time of Incident</label>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="time" name="time" [(ngModel)]="time" type="time"/>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-md">
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="location">Location Description</label>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="location" name="location" [(ngModel)]="location" placeholder="Street address or intersection" type="text"/>
+          </div>
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="amount">Estimated Claim Amount (₹)</label>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="amount" name="amount" [(ngModel)]="estimatedAmount" placeholder="e.g. 5000" type="number"/>
+          </div>
+        </div>
+        <div>
+          <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="policeReport">Police Report Number (Optional)</label>
+          <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="policeReport" name="policeReport" [(ngModel)]="policeReportNumber" placeholder="e.g. PR-2023-1234" type="text"/>
+        </div>
+      </div>
+  
+      <div class="mb-lg">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-md">Description</h3>
+        <div>
+          <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="description">What happened?</label>
+          <textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-y" id="description" name="description" [(ngModel)]="description" placeholder="Please describe the incident in detail..." rows="4"></textarea>
+        </div>
+      </div>
+  
+      <div class="flex flex-col items-center pt-md mt-md justify-center relative">
+        <div class="relative w-full flex justify-center">
+          <input type="file" (change)="onFileSelected($event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/jpeg,image/png,application/pdf" />
+          <button class="px-6 py-3 bg-primary text-on-primary rounded-lg font-label-bold text-label-bold hover:bg-tertiary transition-colors duration-200 flex items-center gap-2" type="button">
+              <span *ngIf="!selectedFile">Upload Claim Documents</span>
+              <span *ngIf="selectedFile">{{ selectedFile.name }}</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;">upload_file</span>
+          </button>
+        </div>
+        <p class="mt-2 font-body-sm text-on-surface-variant text-[11px]">(Allowed: JPG, PNG, PDF)</p>
+      </div>
+
+      <div class="flex items-center pt-md justify-center mt-4">
+        <button type="submit" [disabled]="isLoading" class="px-8 py-3 bg-secondary-container text-on-primary rounded-lg font-label-bold text-label-bold hover:bg-secondary transition-colors duration-200 flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
+          {{ isLoading ? 'Submitting...' : 'Submit Claim' }} <span *ngIf="!isLoading" class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </div>
+  
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="mt-4 p-4 rounded-lg bg-error-container text-on-error-container font-body-sm flex items-center gap-2">
+        <span class="material-symbols-outlined">error</span>
+        {{ errorMessage }}
+      </div>
+    </form>
+  </div>
+
+  <!-- Success Toast Overlay -->
+  <div *ngIf="showSuccessToast" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-xl p-8 flex flex-col items-center gap-4 border border-green-200" style="width: 400px; max-width: 90vw;">
+      <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
+        <span class="material-symbols-outlined text-green-600 text-[40px]">check_circle</span>
+      </div>
+      <h3 class="font-headline-md text-headline-md text-on-surface text-center">Claim Filed Successfully!</h3>
+      <p class="font-body-sm text-body-sm text-on-surface-variant text-center">Your claim has been submitted and is now under review. You will be redirected shortly.</p>
+    </div>
+  </div>

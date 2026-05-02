@@ -1,0 +1,13 @@
+/* Custom Ambient Shadow for Level 1 Cards as per guidelines */
+.shadow-ambient-level-1 {
+    box-shadow: 0px 4px 20px rgba(24, 71, 139, 0.05);
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+:host {
+    display: block;
+    width: 100%;
+}

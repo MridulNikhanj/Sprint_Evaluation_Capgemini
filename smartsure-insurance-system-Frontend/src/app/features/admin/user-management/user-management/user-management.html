@@ -1,0 +1,62 @@
+<div class="max-w-7xl mx-auto">
+  <!-- Page Header -->
+  <div class="mb-8">
+    <h2 class="font-headline-lg text-headline-lg text-on-surface">User Management</h2>
+    <p class="font-body-lg text-body-lg text-slate-500">Maintain system access and define security roles across the organization.</p>
+  </div>
+
+  <!-- User Table Container -->
+  <div class="bg-white rounded-2xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-tertiary text-white">
+            <th class="px-md py-4 font-label-bold text-label-bold">NAME & IDENTITY</th>
+            <th class="px-md py-4 font-label-bold text-label-bold">EMAIL ADDRESS</th>
+            <th class="px-md py-4 font-label-bold text-label-bold">ROLE</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @if (loading) {
+            <tr>
+              <td colspan="3" class="px-md py-8 text-center text-outline">Loading users...</td>
+            </tr>
+          } @else if (users.length === 0) {
+            <tr>
+              <td colspan="3" class="px-md py-8 text-center text-outline">No users found.</td>
+            </tr>
+          } @else {
+            @for (user of paginatedUsers; track user.id; let i = $index) {
+              <tr [class]="i % 2 === 1 ? 'bg-slate-50/30 hover:bg-slate-50 transition-colors' : 'hover:bg-slate-50/50 transition-colors'">
+                <td class="px-md py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold" [ngClass]="getAvatarBgClass(user.role)">
+                      {{ getInitials(user.name) }}
+                    </div>
+                    <div>
+                      <p class="font-bold text-on-surface">{{ user.name }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-md py-4 font-body-sm text-body-sm text-slate-600">{{ user.email }}</td>
+                <td class="px-md py-4">
+                  <span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border"
+                    [ngClass]="getRoleBadgeClass(user.role)">
+                    {{ user.role }}
+                  </span>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pagination 
+      [totalItems]="users.length" 
+      [currentPage]="currentPage" 
+      [itemsPerPage]="itemsPerPage"
+      itemName="records"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  </div>
+</div>

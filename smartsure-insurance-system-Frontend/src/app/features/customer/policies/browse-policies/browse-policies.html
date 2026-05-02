@@ -1,0 +1,187 @@
+<div class="w-full">
+  <!-- Page Header -->
+  <div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Explore Policies</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Find the perfect coverage tailored to your specific needs. Filter by category, coverage level, and premium to discover your ideal plan.</p>
+    </div>
+  </div>
+
+  <!-- Main Layout Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+    
+    <!-- Filters Sidebar -->
+    <aside class="lg:col-span-3 bg-surface-container-lowest rounded-xl p-md shadow-level-1 sticky top-24 border border-outline-variant/30">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-surface-container-low">
+        <h2 class="font-headline-md text-headline-md text-on-surface text-[18px]">Filters</h2>
+        <button (click)="resetFilters()" class="font-label-bold text-label-bold text-primary hover:text-tertiary-container transition-colors">RESET</button>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="mb-6">
+        <h3 class="font-label-bold text-label-bold text-on-surface-variant mb-3 uppercase tracking-wider">Category</h3>
+        <div class="flex flex-col gap-3">
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" [checked]="isAllSelected()" (change)="toggleAll($event)" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0"/>
+            <span class="font-label-bold text-label-bold text-primary group-hover:text-primary transition-colors uppercase text-[12px]">All Categories</span>
+          </label>
+          <div class="h-[1px] bg-surface-container-low my-1"></div>
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" [checked]="selectedCategories.has('Auto Insurance')" (change)="toggleCategory('Auto Insurance')" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0"/>
+            <span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Auto Insurance</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" [checked]="selectedCategories.has('Home & Property')" (change)="toggleCategory('Home & Property')" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0"/>
+            <span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Home & Property</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" [checked]="selectedCategories.has('Life & Health')" (change)="toggleCategory('Life & Health')" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0"/>
+            <span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Life & Health</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" [checked]="selectedCategories.has('Travel')" (change)="toggleCategory('Travel')" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0"/>
+            <span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Travel</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" [checked]="selectedCategories.has('Other')" (change)="toggleCategory('Other')" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0"/>
+            <span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Other / Dynamic</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Price Range Filter -->
+      <div class="mb-6">
+        <h3 class="font-label-bold text-label-bold text-on-surface-variant mb-3 uppercase tracking-wider">Yearly Premium</h3>
+        <div class="px-2">
+          <input type="range" min="0" max="50000" step="1000" [value]="maxPrice" (input)="updateMaxPrice($event)" class="w-full h-1 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary"/>
+          <div class="flex justify-between mt-2">
+            <span class="font-body-sm text-body-sm text-on-surface-variant">₹0</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant font-semibold text-primary">₹{{ maxPrice | number }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coverage Level Filter -->
+      <div class="">
+        <h3 class="font-label-bold text-label-bold text-on-surface-variant mb-3 uppercase tracking-wider">Coverage Level</h3>
+        <div class="flex flex-wrap gap-2">
+          <button (click)="setCoverageLevel('Basic')" [ngClass]="{'bg-primary-fixed text-on-primary-fixed border-primary': selectedCoverageLevel === 'Basic', 'bg-surface-container-lowest text-on-surface border-outline-variant': selectedCoverageLevel !== 'Basic'}" class="px-3 py-1.5 rounded-full border font-body-sm text-body-sm hover:border-primary hover:text-primary transition-colors">Basic</button>
+          <button (click)="setCoverageLevel('Standard')" [ngClass]="{'bg-primary-fixed text-on-primary-fixed border-primary': selectedCoverageLevel === 'Standard', 'bg-surface-container-lowest text-on-surface border-outline-variant': selectedCoverageLevel !== 'Standard'}" class="px-3 py-1.5 rounded-full border font-body-sm text-body-sm hover:border-primary hover:text-primary transition-colors">Standard</button>
+          <button (click)="setCoverageLevel('Premium')" [ngClass]="{'bg-primary-fixed text-on-primary-fixed border-primary': selectedCoverageLevel === 'Premium', 'bg-surface-container-lowest text-on-surface border-outline-variant': selectedCoverageLevel !== 'Premium'}" class="px-3 py-1.5 rounded-full border font-body-sm text-body-sm hover:border-primary hover:text-primary transition-colors">Premium</button>
+          <button (click)="setCoverageLevel('Comprehensive')" [ngClass]="{'bg-primary-fixed text-on-primary-fixed border-primary': selectedCoverageLevel === 'Comprehensive', 'bg-surface-container-lowest text-on-surface border-outline-variant': selectedCoverageLevel !== 'Comprehensive'}" class="px-3 py-1.5 rounded-full border font-body-sm text-body-sm hover:border-primary hover:text-primary transition-colors">Comprehensive</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Policy Catalog Grid -->
+    <div class="lg:col-span-9 grid grid-cols-1 xl:grid-cols-2 gap-md">
+      <!-- Empty State -->
+      <div *ngIf="filteredPolicies.length === 0" class="xl:col-span-2 flex flex-col items-center justify-center p-12 bg-surface-container-lowest rounded-xl border border-dashed border-outline-variant">
+        <span class="material-symbols-outlined text-outline text-[48px] mb-4">search_off</span>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">No policies found</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant text-center max-w-[400px]">We couldn't find any policies matching your current filters. Try adjusting your category, price range, or coverage level.</p>
+        <button (click)="resetFilters()" class="mt-6 px-6 py-2 bg-primary-fixed text-on-primary-fixed font-label-bold text-label-bold rounded-lg hover:bg-primary-fixed-dim transition-colors">Reset Filters</button>
+      </div>
+
+      <!-- Dynamic Policy Cards -->
+      <div *ngFor="let policy of filteredPolicies" class="bg-surface-container-lowest rounded-xl p-md shadow-level-1 border border-transparent hover:border-primary-fixed-dim transition-all duration-300 flex flex-col h-full group relative overflow-hidden">
+        
+        <!-- Decorative Background Element -->
+        <div class="absolute top-0 right-0 w-32 h-32 rounded-bl-full -mr-16 -mt-16 opacity-30 group-hover:scale-110 transition-transform duration-500"
+             [ngClass]="{'bg-primary-fixed': policy.colorClass === 'primary', 'bg-secondary-fixed': policy.colorClass === 'secondary', 'bg-tertiary-fixed': policy.colorClass === 'tertiary'}">
+        </div>
+        
+        <div class="flex justify-between items-start mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center mb-4"
+               [ngClass]="{'text-primary': policy.colorClass === 'primary', 'text-secondary': policy.colorClass === 'secondary', 'text-tertiary': policy.colorClass === 'tertiary'}">
+            <span class="material-symbols-outlined text-[28px]">{{ policy.icon }}</span>
+          </div>
+          <span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label-bold text-label-bold text-[10px] uppercase">{{ policy.coverageLevel }}</span>
+        </div>
+        
+        <div class="relative z-10 flex-1">
+          <div class="flex items-center gap-2 mb-1">
+            <h3 class="font-headline-md text-headline-md text-on-surface text-[20px]">{{ policy.name }}</h3>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mb-4 min-h-[42px]">{{ policy.description }}</p>
+          
+          <div class="border-t border-b border-surface-container-low py-4 mb-6">
+            <div class="grid grid-cols-2 gap-y-3">
+              <!-- Features -->
+              <div *ngFor="let feature of policy.features" class="flex items-center gap-2" [ngClass]="{'text-outline': !feature.included}">
+                <span class="material-symbols-outlined text-[18px]" [ngClass]="{'text-tertiary-container': feature.included}">{{ feature.included ? 'check_circle' : 'cancel' }}</span>
+                <span class="font-body-sm text-body-sm" [ngClass]="{'text-on-surface': feature.included, 'line-through': !feature.included}">{{ feature.name }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-auto relative z-10 flex items-center justify-between pt-2">
+          <div>
+            <span class="font-label-bold text-label-bold text-on-surface-variant uppercase block mb-1">Starting at</span>
+            <div class="flex items-baseline gap-1">
+              <span class="font-headline-md text-headline-md text-primary">₹{{ policy.price | number }}</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">/yr</span>
+            </div>
+          </div>
+          <button (click)="openPurchaseModal(policy)" class="font-label-bold text-label-bold px-6 py-3 rounded-lg transition-colors shadow-sm"
+                  [ngClass]="{'bg-primary text-on-primary hover:bg-primary-container': policy.colorClass === 'primary', 'bg-secondary text-on-secondary hover:bg-secondary-container': policy.colorClass === 'secondary', 'bg-tertiary text-on-tertiary hover:bg-tertiary-container': policy.colorClass === 'tertiary'}">
+            {{ purchasing ? 'PROCESSING...' : 'BUY NOW' }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Purchase Confirmation Modal -->
+  <div *ngIf="selectedPolicy" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-level-3 overflow-hidden border border-outline-variant/30" style="width: 450px; max-width: 90vw;">
+      
+      <div class="p-6 border-b border-surface-container-low flex justify-between items-start">
+        <div class="flex gap-4 items-center">
+          <div class="w-12 h-12 rounded-lg bg-primary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]">{{ selectedPolicy.icon }}</span>
+          </div>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">{{ selectedPolicy.name }}</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">{{ selectedPolicy.category }}</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="p-6 bg-surface-container-low/30">
+        <div class="flex justify-between items-center mb-4">
+          <span class="font-label-large text-label-large text-on-surface-variant">Annual Premium</span>
+          <span class="font-headline-sm text-headline-sm text-primary">₹{{ selectedPolicy.price | number }}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="font-label-large text-label-large text-on-surface-variant">Coverage</span>
+          <span class="font-label-large text-label-large text-on-surface">{{ selectedPolicy.coverageLevel }}</span>
+        </div>
+        <p class="mt-6 text-center font-body-lg text-body-lg text-on-surface font-medium">
+          Would you like to purchase this policy?
+        </p>
+      </div>
+      
+      <div class="p-4 flex gap-3 bg-surface-container-lowest border-t border-surface-container-low">
+        <button (click)="closePurchaseModal()" [disabled]="purchasing" class="flex-1 py-3 px-4 rounded-lg font-label-bold text-label-bold text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors disabled:opacity-50">
+          Cancel
+        </button>
+        <button (click)="confirmPurchase()" [disabled]="purchasing" class="flex-1 py-3 px-4 rounded-lg font-label-bold text-label-bold bg-primary text-on-primary hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+          <span *ngIf="purchasing" class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
+          {{ purchasing ? 'Processing...' : 'Proceed' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Toast -->
+  <div *ngIf="showToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300">
+    <div class="bg-green-100 border border-green-200 text-green-800 px-6 py-3 rounded-full shadow-lg flex items-center gap-3">
+      <span class="material-symbols-outlined text-green-600">check_circle</span>
+      <span class="font-label-bold text-label-bold">Policy purchased successfully!</span>
+    </div>
+  </div>
+
+</div>

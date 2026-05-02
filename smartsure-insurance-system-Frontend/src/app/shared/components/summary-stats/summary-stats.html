@@ -1,0 +1,34 @@
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+  <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-surface-container-high relative overflow-hidden group min-h-[160px] flex flex-col justify-between">
+    <div class="absolute -top-4 -right-4 w-24 h-24 bg-blue-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+    <div class="flex items-start justify-between relative z-10">
+      <span class="font-label-bold text-on-surface-variant uppercase tracking-wider font-bold">Total Active Policies</span>
+      <span class="material-symbols-outlined text-blue-600 text-2xl">folder_open</span>
+    </div>
+    <div class="relative z-10 mt-4">
+      <span class="text-5xl font-bold text-blue-600 block">{{ totalActive }}</span>
+    </div>
+  </div>
+
+  <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-surface-container-high relative overflow-hidden group min-h-[160px] flex flex-col justify-between">
+    <div class="absolute -top-4 -right-4 w-24 h-24 bg-orange-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+    <div class="flex items-start justify-between relative z-10">
+      <span class="font-label-bold text-on-surface-variant uppercase tracking-wider font-bold">Total Claims Filed</span>
+      <span class="material-symbols-outlined text-orange-600 text-2xl">pending_actions</span>
+    </div>
+    <div class="relative z-10 mt-4">
+      <span class="text-5xl font-bold text-orange-600 block">{{ totalClaims }}</span>
+    </div>
+  </div>
+
+  <div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-surface-container-high relative overflow-hidden group min-h-[160px] flex flex-col justify-between">
+    <div class="absolute -top-4 -right-4 w-24 h-24 bg-emerald-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+    <div class="flex items-start justify-between relative z-10">
+      <span class="font-label-bold text-on-surface-variant uppercase tracking-wider font-bold">Settled Claims</span>
+      <span class="material-symbols-outlined text-emerald-600 text-2xl">payments</span>
+    </div>
+    <div class="relative z-10 mt-4">
+      <span class="text-5xl font-bold text-emerald-600 block">{{ settledClaims }}</span>
+    </div>
+  </div>
+</section>

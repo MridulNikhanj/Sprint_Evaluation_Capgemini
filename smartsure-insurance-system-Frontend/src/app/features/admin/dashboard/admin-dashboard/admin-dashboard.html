@@ -1,0 +1,87 @@
+<div class="max-w-7xl mx-auto">
+  <div class="mb-10 mt-6">
+    <h3 class="font-headline-lg text-headline-lg text-primary">Welcome back, Admin</h3>
+    <p class="font-body-lg text-body-lg text-outline">Here is what's happening with your insurance portfolio today.</p>
+  </div>
+  
+  @if (report) {
+    <app-admin-metrics [report]="report"></app-admin-metrics>
+  } @else {
+    <p class="text-on-surface/70 mb-10">Loading dashboard data...</p>
+  }
+  
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+    <div class="lg:col-span-2 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] overflow-hidden border border-white">
+      <div class="px-md py-md border-b border-surface-container-low flex justify-between items-center">
+        <h5 class="font-headline-md text-headline-md text-tertiary">Recent Claims</h5>
+        <button [routerLink]="['/admin/claims']" class="text-primary font-label-bold text-label-bold hover:underline">View All</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-tertiary text-white">
+              <th class="px-md py-3 font-label-bold text-label-bold uppercase">ID</th>
+              <th class="px-md py-3 font-label-bold text-label-bold uppercase">Description</th>
+              <th class="px-md py-3 font-label-bold text-label-bold uppercase">Status</th>
+              <th class="px-md py-3 font-label-bold text-label-bold uppercase">Date</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-surface-container-low">
+            @for (claim of recentClaims; track claim.claimId) {
+              <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="px-md py-4 font-body-sm text-body-sm font-bold">CLM-{{ claim.claimId }}</td>
+                <td class="px-md py-4 font-body-sm text-body-sm">{{ claim.description }}</td>
+                <td class="px-md py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" 
+                    [ngClass]="{
+                      'bg-green-100 text-green-800': claim.status === 'APPROVED',
+                      'bg-orange-100 text-orange-800': claim.status === 'UNDER_REVIEW' || claim.status === 'SUBMITTED',
+                      'bg-red-100 text-red-800': claim.status === 'REJECTED'
+                    }">
+                    {{ claim.status }}
+                  </span>
+                </td>
+                <td class="px-md py-4 font-body-sm text-body-sm text-outline">{{ claim.createdAt | date:'mediumDate' }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="px-md py-10 text-center text-outline">No recent claims found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-white flex flex-col">
+      <div class="px-md py-md border-b border-surface-container-low">
+        <h5 class="font-headline-md text-headline-md text-tertiary">Policy Distribution</h5>
+      </div>
+      <div class="p-md flex flex-col justify-center flex-1">
+        <div class="w-full space-y-4">
+          @for (type of policyTypesList; track type.name) {
+            <div class="flex items-center justify-between group">
+              <div class="flex items-center gap-3">
+                <div class="p-1.5 bg-blue-50 text-primary rounded-lg">
+                  <span class="material-symbols-outlined text-lg">
+                    {{ type.name.toLowerCase().includes('motor') || type.name.toLowerCase().includes('auto') ? 'directions_car' : 
+                       type.name.toLowerCase().includes('medical') || type.name.toLowerCase().includes('health') ? 'medical_services' : 
+                       type.name.toLowerCase().includes('life') ? 'favorite' : 
+                       type.name.toLowerCase().includes('home') || type.name.toLowerCase().includes('property') ? 'home' : 
+                       type.name.toLowerCase().includes('travel') ? 'flight_takeoff' : 'policy' }}
+                  </span>
+                </div>
+                <span class="text-body-sm font-semibold">{{ type.name }}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-outline">{{ type.count }} items</span>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-center text-outline">No policy types found.</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

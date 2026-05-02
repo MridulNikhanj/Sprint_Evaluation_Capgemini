@@ -1,0 +1,139 @@
+<div class="max-w-7xl mx-auto">
+  <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h2 class="font-headline-lg text-headline-lg text-primary">Policy Types Management</h2>
+      <p class="font-body-lg text-on-surface-variant mt-2">Manage the complete directory of insurance products and service offerings.</p>
+    </div>
+    <button (click)="openCreateForm()" class="flex items-center gap-2 bg-primary-container text-white px-6 py-3 rounded-lg hover:opacity-90 transition-all shadow-md font-bold text-sm h-fit">
+      <span class="material-symbols-outlined text-[20px]">add</span>
+      Add New Policy Type
+    </button>
+  </div>
+
+  @if (showForm) {
+    <div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-slate-100 overflow-hidden mb-8">
+      <div class="p-md border-b border-slate-100">
+        <h4 class="font-headline-md text-primary">{{ editingId ? 'Edit Policy Type' : 'Create New Policy Type' }}</h4>
+      </div>
+      <form (ngSubmit)="savePolicyType()" class="p-md space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-on-surface mb-1">Policy Name</label>
+            <input type="text" [(ngModel)]="form.name" name="name" required
+              class="w-full px-4 py-2.5 border border-outline-variant rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+              placeholder="e.g. Comprehensive Auto" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-on-surface mb-1">Category / Description</label>
+            <input type="text" [(ngModel)]="form.description" name="description"
+              class="w-full px-4 py-2.5 border border-outline-variant rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+              placeholder="e.g. Vehicle, Medical, Property" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-on-surface mb-1">Base Premium (₹)</label>
+            <input type="number" [(ngModel)]="form.basePremium" name="basePremium" required
+              class="w-full px-4 py-2.5 border border-outline-variant rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+              placeholder="e.g. 15000" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-on-surface mb-1">Duration (Months)</label>
+            <input type="number" [(ngModel)]="form.durationInMonths" name="durationInMonths" required
+              class="w-full px-4 py-2.5 border border-outline-variant rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+              placeholder="e.g. 12" />
+          </div>
+        </div>
+        <div class="flex items-center gap-3 pt-2">
+          <button type="submit" class="px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 transition-all">
+            {{ editingId ? 'Update Policy Type' : 'Create Policy Type' }}
+          </button>
+          <button type="button" (click)="cancelForm()" class="px-6 py-2.5 border border-outline-variant text-outline rounded-lg font-bold text-sm hover:bg-slate-50 transition-all">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-slate-100 overflow-hidden">
+    <div class="p-md border-b border-slate-50 flex justify-between items-center">
+      <h4 class="font-headline-md text-primary">Product Directory</h4>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-tertiary text-white">
+            <th class="px-6 py-4 font-label-bold text-label-bold uppercase">Policy Name</th>
+            <th class="px-6 py-4 font-label-bold text-label-bold uppercase">Category</th>
+            <th class="px-6 py-4 font-label-bold text-label-bold uppercase">Base Premium</th>
+            <th class="px-6 py-4 font-label-bold text-label-bold uppercase">Duration</th>
+            <th class="px-6 py-4 font-label-bold text-label-bold uppercase">Status</th>
+            <th class="px-6 py-4 font-label-bold text-label-bold uppercase text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @if (loading) {
+            <tr>
+              <td colspan="6" class="px-6 py-8 text-center text-outline">Loading policy types...</td>
+            </tr>
+          } @else if (policyTypes.length === 0) {
+            <tr>
+              <td colspan="6" class="px-6 py-8 text-center text-outline">No policy types found. Click "Add New Policy Type" to create one.</td>
+            </tr>
+          } @else {
+            @for (p of paginatedPolicyTypes; track p.id; let i = $index) {
+              <tr [class]="i % 2 === 1 ? 'bg-slate-50/30 hover:bg-slate-100 transition-colors' : 'hover:bg-slate-50 transition-colors'">
+                <td class="px-6 py-4 font-bold text-primary">{{ p.name }}</td>
+                <td class="px-6 py-4 text-slate-500 text-sm">{{ p.description || '—' }}</td>
+                <td class="px-6 py-4 text-slate-600">{{ formatCurrency(p.basePremium) }}</td>
+                <td class="px-6 py-4 text-slate-600">{{ p.durationInMonths }} months</td>
+                <td class="px-6 py-4">
+                  <span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">Active</span>
+                </td>
+                <td class="px-6 py-4 text-right relative">
+                  <button (click)="toggleActions(p.id)" class="text-slate-400 hover:text-blue-600 transition-colors">
+                    <span class="material-symbols-outlined">more_vert</span>
+                  </button>
+                  @if (showActionsMenu === p.id) {
+                    <div class="absolute right-6 top-12 z-20 bg-white rounded-lg shadow-lg border border-slate-100 py-1 w-36">
+                      <button (click)="editPolicy(p)" class="w-full text-left px-4 py-2 text-sm text-slate-600 hover:bg-blue-50 hover:text-primary flex items-center gap-2 transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                      </button>
+                      <button (click)="openDeleteModal(p)" class="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50 flex items-center gap-2 transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">delete</span> Delete
+                      </button>
+                    </div>
+                  }
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pagination 
+      [totalItems]="policyTypes.length" 
+      [currentPage]="currentPage" 
+      [itemsPerPage]="itemsPerPage"
+      itemName="records"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  </div>
+</div>
+
+<div *ngIf="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+  <div class="bg-surface-container-lowest rounded-2xl shadow-level-3 overflow-hidden border border-outline-variant/30 animate-in fade-in zoom-in duration-200" style="width: 400px; max-width: 90vw;">
+    <div class="p-8 text-center">
+      <h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Are you sure you want to permanently delete this policy type?</h3>
+      
+      <div class="flex gap-3 mt-8">
+        <button (click)="closeDeleteModal()" [disabled]="loading" class="flex-1 py-3 px-4 rounded-lg font-label-bold text-label-bold text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors disabled:opacity-50">
+          Cancel
+        </button>
+        <button (click)="confirmDelete()" [disabled]="loading" class="flex-1 py-3 px-4 rounded-lg font-label-bold text-label-bold bg-error text-on-error hover:bg-error/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 shadow-sm shadow-error/20">
+          <span *ngIf="loading" class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
+          {{ loading ? 'Deleting...' : 'Confirm Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

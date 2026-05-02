@@ -1,0 +1,103 @@
+<main class="flex-grow flex items-center justify-center p-md md:p-xl">
+  <!-- Registration Card Container -->
+  <div class="w-full max-w-[512px] bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] p-md md:p-lg flex flex-col">
+    <!-- Minimal Brand Header -->
+    <div class="flex items-center gap-2 mb-xl justify-center">
+      <span class="font-headline-lg text-headline-lg text-primary tracking-tight">SmartSure</span>
+    </div>
+    <!-- Header Text -->
+    <div class="text-center mb-lg">
+      <h1 class="font-headline-md text-headline-md text-on-surface mb-xs">Create your account</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Join SmartSure for secure policy management.</p>
+    </div>
+
+    <!-- Form Area -->
+    <form class="flex flex-col gap-md" (ngSubmit)="onSubmit()">
+      <!-- Name Input -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <div class="flex flex-col gap-xs">
+          <label class="font-label-bold text-label-bold text-on-surface-variant" for="firstName">First Name</label>
+          <input 
+            class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-sm py-sm font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" 
+            id="firstName" 
+            placeholder="Rohan" 
+            type="text"
+            [(ngModel)]="firstName"
+            name="firstName"
+            required
+            autocomplete="off"
+          />
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label class="font-label-bold text-label-bold text-on-surface-variant" for="lastName">Last Name</label>
+          <input 
+            class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-sm py-sm font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" 
+            id="lastName" 
+            placeholder="Saini" 
+            type="text"
+            [(ngModel)]="lastName"
+            name="lastName"
+            required
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <!-- Email Input -->
+      <div class="flex flex-col gap-xs">
+        <label class="font-label-bold text-label-bold text-on-surface-variant" for="email">Email Address</label>
+        <input 
+          class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-sm py-sm font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" 
+          id="email" 
+          placeholder="rohan@gmail.com" 
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          autocomplete="off"
+        />
+      </div>
+      <!-- Password Input (Added for functionality while matching style) -->
+      <div class="flex flex-col gap-xs">
+        <label class="font-label-bold text-label-bold text-on-surface-variant" for="password">Password</label>
+        <input 
+          class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-sm py-sm font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" 
+          id="password" 
+          placeholder="••••••••" 
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="text-error text-sm mt-2 text-center">
+        {{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="text-green-600 text-sm mt-2 text-center">
+        {{ successMessage }}
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-md">
+        <button 
+          class="w-full bg-secondary-container text-on-primary font-label-bold text-label-bold py-sm rounded-md hover:bg-secondary transition-colors cursor-pointer flex justify-center items-center gap-2 disabled:opacity-50" 
+          type="submit"
+          [disabled]="isLoading"
+        >
+          {{ isLoading ? 'Creating Account...' : 'Continue' }}
+          <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+        </button>
+      </div>
+    </form>
+    <!-- Login Link -->
+    <div class="mt-lg text-center">
+      <span class="font-body-sm text-body-sm text-on-surface-variant">Already have an account?</span>
+      <a class="font-body-sm text-body-sm text-primary font-bold hover:underline ml-1" routerLink="/login">Log in</a>
+    </div>
+  </div>
+</main>
+
+<!-- Footer Component -->
+<app-footer></app-footer>
+

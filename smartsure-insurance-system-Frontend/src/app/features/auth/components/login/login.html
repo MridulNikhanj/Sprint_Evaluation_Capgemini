@@ -1,0 +1,59 @@
+<main class="flex-grow flex items-center justify-center p-md">
+  <div class="w-full max-w-[448px] bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(24,71,139,0.05)] p-xl border border-surface-variant relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-2 bg-primary"></div>
+    <div class="text-center mb-xl">
+      <h1 class="text-primary font-headline-lg text-headline-lg tracking-tight mb-sm">SmartSure</h1>
+      <p class="text-on-surface-variant font-body-lg text-body-lg">Welcome back. Please log in to manage your policies.</p>
+    </div>
+    <form class="space-y-md" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label class="block font-label-bold text-label-bold text-on-surface mb-xs" for="email">Email Address</label>
+        <input 
+          class="w-full bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-md py-sm font-body-lg text-body-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors" 
+          id="email" 
+          placeholder="name@company.com" 
+          required="" 
+          type="email"
+          formControlName="email"
+          autocomplete="off"
+        />
+      </div>
+      <div>
+        <div class="flex justify-between items-center mb-xs">
+          <label class="block font-label-bold text-label-bold text-on-surface" for="password">Password</label>
+        </div>
+        <input 
+          class="w-full bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-md py-sm font-body-lg text-body-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors" 
+          id="password" 
+          placeholder="••••••••" 
+          required="" 
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="text-error text-sm mt-2 text-center">
+        {{ errorMessage }}
+      </div>
+
+      <div class="pt-base">
+        <button 
+          class="w-full bg-secondary-container text-on-primary font-label-bold text-label-bold py-md rounded-DEFAULT hover:bg-secondary transition-colors duration-200 shadow-sm flex items-center justify-center gap-sm disabled:opacity-50" 
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading"
+        >
+          {{ isLoading ? 'Signing In...' : 'Sign In' }}
+          <span class="material-symbols-outlined text-[18px]">login</span>
+        </button>
+      </div>
+    </form>
+    <p class="mt-xl text-center font-body-sm text-body-sm text-on-surface-variant">
+      Don't have an account? <a class="text-primary font-semibold hover:underline" routerLink="/register">Register here</a>
+    </p>
+  </div>
+</main>
+
+<!-- Footer -->
+<app-footer></app-footer>
+

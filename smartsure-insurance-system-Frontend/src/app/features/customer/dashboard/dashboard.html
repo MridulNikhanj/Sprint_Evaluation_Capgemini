@@ -1,0 +1,110 @@
+<!-- Header -->
+<header class="mb-10 flex justify-between items-end">
+  <div>
+    <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Dashboard Overview</h1>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">Manage your policies, track claims, and stay protected.</p>
+  </div>
+  <div>
+    <button routerLink="/customer/policies/browse" class="bg-primary text-on-primary px-6 py-3 rounded-lg font-bold hover:bg-tertiary-container transition-colors flex items-center gap-2">
+      <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span> Buy New Policy
+    </button>
+  </div>
+</header>
+
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+  <!-- Quick Stats (Reusing SummaryStats Component) -->
+  <div class="md:col-span-12 mb-2">
+    <app-summary-stats 
+      [totalActive]="totalActive" 
+      [totalClaims]="totalClaims" 
+      [settledClaims]="settledClaims">
+    </app-summary-stats>
+  </div>
+
+  <!-- Active Policies Cards (Col span 8) -->
+  <div class="md:col-span-8 flex flex-col gap-6">
+    <h2 class="font-headline-md text-headline-md text-on-surface mb-2">My Policies</h2>
+    
+    <!-- Dynamic Policy Cards -->
+    <div *ngFor="let policy of policies" class="bg-surface-container-lowest rounded-[16px] p-md shadow-[0px_4px_20px_rgba(24,71,139,0.05)] relative overflow-hidden group border border-outline-variant/30">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed-dim rounded-bl-full opacity-20 -z-0"></div>
+      <div class="flex justify-between items-start border-b border-surface-container-low pb-4 mb-4 relative z-10">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="material-symbols-outlined text-primary">{{ policy.icon }}</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface">{{ policy.policyTypeName }}</h3>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">{{ policy.id }}</p>
+        </div>
+        <span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label-bold text-label-bold"
+              [ngClass]="policy.status === 'ACTIVE' ? 'bg-primary-fixed text-primary' : 'bg-error-container text-on-error-container'">
+          {{ policy.status }}
+        </span>
+      </div>
+      <div class="grid grid-cols-2 gap-4 mb-6 relative z-10">
+        <div>
+          <p class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-1">Status</p>
+          <p class="font-body-lg text-body-lg text-on-surface font-semibold">{{ policy.status }}</p>
+        </div>
+        <div>
+          <p class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-1">Premium</p>
+          <p class="font-body-lg text-body-lg text-on-surface font-semibold">₹ {{ policy.premium | number }} / yr</p>
+        </div>
+      </div>
+      <div class="flex gap-3 relative z-10">
+        <button [routerLink]="['/customer/policies', policy.originalId]" class="border border-primary text-primary px-4 py-2 rounded-lg font-bold hover:bg-primary-fixed/50 transition-colors text-sm">View Details</button>
+      </div>
+    </div>
+
+    <!-- Placeholder if no policies -->
+    <div *ngIf="policies.length === 0" class="text-center p-10 bg-surface-container-low rounded-xl border-2 border-dashed border-outline-variant">
+      <p class="text-on-surface-variant">No active policies found. Explore our plans to get protected!</p>
+      <button routerLink="/customer/policies/browse" class="mt-4 text-primary font-bold hover:underline">Browse Policies</button>
+    </div>
+  </div>
+
+  <!-- Recent Claims & Actions (Col span 4) -->
+  <div class="md:col-span-4 flex flex-col gap-6">
+    <!-- Action Card -->
+    <div class="bg-primary-container text-on-primary-container rounded-[16px] p-6 shadow-[0px_4px_20px_rgba(24,71,139,0.05)]">
+      <h3 class="font-headline-md text-headline-md mb-2">Quick Links</h3>
+      <p class="font-body-sm text-body-sm mb-6 opacity-90">View Your Policies and file a Claim instantly.</p>
+      <button routerLink="/customer/policies/my" class="w-full bg-on-primary text-primary px-4 py-3 rounded-lg font-bold hover:bg-surface-bright transition-colors mb-3 flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-sm">verified_user</span>
+        My Policies
+      </button>
+      <button routerLink="/customer/claims/file" class="w-full border border-on-primary/30 text-on-primary px-4 py-3 rounded-lg font-bold hover:bg-on-primary/10 transition-colors flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-sm">add_circle</span>
+        File a Claim
+      </button>
+    </div>
+
+    <!-- Recent Claims List -->
+    <div class="bg-surface-container-lowest rounded-[16px] p-md shadow-[0px_4px_20px_rgba(24,71,139,0.05)] border border-outline-variant/30 flex-1">
+      <h2 class="font-headline-md text-headline-md text-on-surface border-b border-surface-container-low pb-4 mb-4">Recent Claims</h2>
+      <div class="flex flex-col gap-4">
+        <!-- Dynamic Claim Items -->
+        <div *ngFor="let claim of claims.slice(0, 3)" class="flex items-start gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30" routerLink="/customer/claims/my">
+          <div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface shrink-0">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+          </div>
+          <div>
+            <p class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">{{ claim.description || 'Insurance Claim' }}</p>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2 h-2 rounded-full" [ngClass]="{'bg-blue-600': claim.statusRaw === 'SUBMITTED', 'bg-orange-500': claim.statusRaw === 'UNDER_REVIEW', 'bg-green-600': claim.statusRaw === 'APPROVED' || claim.statusRaw === 'CLOSED', 'bg-error': claim.statusRaw === 'REJECTED'}"></span>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">{{ claim.status }}</p>
+            </div>
+            <p class="font-label-bold text-label-bold text-outline uppercase">Amount: ₹ {{ claim.amount | number }}</p>
+          </div>
+        </div>
+
+        <!-- Placeholder if no claims -->
+        <div *ngIf="claims.length === 0" class="text-center py-6">
+          <p class="text-on-surface-variant text-sm">No recent claims.</p>
+        </div>
+      </div>
+      <button routerLink="/customer/claims/my" class="w-full mt-4 text-primary font-bold text-sm hover:underline py-2">View All Claims</button>
+    </div>
+  </div>
+</div>

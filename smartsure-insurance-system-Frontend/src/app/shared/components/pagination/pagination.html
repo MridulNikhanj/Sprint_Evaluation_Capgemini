@@ -1,0 +1,21 @@
+<div class="px-4 py-4 flex items-center justify-between bg-white border-t border-slate-100 w-full">
+  <p class="text-sm text-slate-500 font-medium">
+    Showing <span class="font-bold text-slate-800">{{ startItem }}-{{ endItem }}</span> 
+    of <span class="font-bold text-slate-800">{{ totalItems }}</span> {{ itemName }}
+  </p>
+  <div class="flex gap-1.5 items-center">
+    <button (click)="prevPage()" [disabled]="currentPage === 1" 
+      class="w-10 h-10 rounded-lg border flex items-center justify-center transition-colors disabled:cursor-not-allowed bg-white"
+      [ngClass]="currentPage === 1 ? 'border-slate-100 text-slate-300' : 'border-slate-300 text-slate-800 hover:bg-slate-50'">
+      <span class="material-symbols-outlined text-[22px]">chevron_left</span>
+    </button>
+    <div class="w-10 h-10 rounded-lg bg-[#072465] text-white flex items-center justify-center font-bold text-sm mx-1 shadow-sm">
+      {{ currentPage }}
+    </div>
+    <button (click)="nextPage()" [disabled]="currentPage >= totalPages || totalPages === 0" 
+      class="w-10 h-10 rounded-lg border flex items-center justify-center transition-colors disabled:cursor-not-allowed bg-white"
+      [ngClass]="(currentPage >= totalPages || totalPages === 0) ? 'border-slate-100 text-slate-300' : 'border-slate-300 text-black hover:bg-slate-50'">
+      <span class="material-symbols-outlined text-[22px]" [ngClass]="(currentPage >= totalPages || totalPages === 0) ? '' : 'font-bold'">chevron_right</span>
+    </button>
+  </div>
+</div>
