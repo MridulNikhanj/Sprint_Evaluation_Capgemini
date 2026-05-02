@@ -1,0 +1,52 @@
+# Root .gitignore for Unified SmartSure Project
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.log
+.history/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Frontend
+**/node_modules/
+**/dist/
+**/.angular/
+**/npm-debug.log
+**/yarn-error.log
+
+# Backend
+**/target/
+**/build/
+**/.mvn/
+**/*.jar
+**/*.class
+**/*.war
+**/*.ear
+
+# Logs and Temp
+**/auth_service.log
+**/service.log
+**/service-error.log
+**/auth_service.log
+**/claims_service.log
+**/policy_service.log
+**/admin_service.log
+**/api_gateway.log
+**/config_server.log
+**/eureka_server.log
+**/*.tmp
+
+# Environment and Secrets
+.env
+**/.env
+**/*.sql
+!**/init.sql # Keep initialization scripts if needed later
+
+# SonarQube
+.scannerwork/
+sonar-project.properties # Keep if sharing, but usually ignored if local-only
